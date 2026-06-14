@@ -61,6 +61,8 @@ export async function createOrder(shipping: ShippingDetails, items: CartItem[]) 
 
   // Calculate total price and verify stock
   let totalAmount = 0
+  const verifiedPrices: Record<string, number> = {}
+
   for (const item of items) {
     const { data: product, error: fetchError } = await supabase
       .from('products')
@@ -76,7 +78,9 @@ export async function createOrder(shipping: ShippingDetails, items: CartItem[]) 
       return { error: `Stok bunga "${product.name}" tidak mencukupi. Tersedia: ${product.stock}, diminta: ${item.quantity}` }
     }
 
-    totalAmount += Number(product.price) * item.quantity
+    const productPrice = Number(product.price)
+    totalAmount += productPrice * item.quantity
+    verifiedPrices[item.id] = productPrice
   }
 
   // Insert order
@@ -106,7 +110,7 @@ export async function createOrder(shipping: ShippingDetails, items: CartItem[]) 
       order_id: order.id,
       product_id: item.id,
       quantity: item.quantity,
-      price: item.price,
+      price: verifiedPrices[item.id], // Secure database-verified price
     })
 
     if (itemError) {
