@@ -53,7 +53,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
 
       {/* Floating Toasts Container */}
-      <div className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-3 max-w-sm w-[calc(100%-3rem)] pointer-events-none">
+      <div role="status" aria-live="polite" className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-3 max-w-sm w-[calc(100%-3rem)] pointer-events-none">
         {toasts.map((toast) => (
           <div
             key={toast.id}
@@ -107,7 +107,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             {toast.type !== 'loading' && (
               <button
                 onClick={() => dismissToast(toast.id)}
-                className="text-brand-primary/30 hover:text-brand-primary p-0.5 smooth-transition cursor-pointer"
+                aria-label="Tutup notifikasi"
+                className="text-brand-primary/70 hover:text-brand-primary p-0.5 smooth-transition cursor-pointer"
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />

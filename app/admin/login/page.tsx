@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
           <h1 className="text-center font-serif text-3xl font-extrabold text-brand-accent-soft">
             Portal Admin Zoé
           </h1>
-          <p className="mt-2 text-center text-sm text-brand-surface/70 font-sans">
+          <p className="mt-2 text-center text-sm text-brand-surface/90 font-sans">
             Gunakan akun staff administrasi untuk masuk kelola sistem
           </p>
         </div>
@@ -93,7 +93,8 @@ export default function AdminLoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-4 flex items-center text-white/50 hover:text-brand-accent-soft smooth-transition cursor-pointer"
+                aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                className="absolute inset-y-0 right-0 pr-4 flex items-center text-white/80 hover:text-brand-accent-soft smooth-transition cursor-pointer"
                 title={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
               >
                 {showPassword ? (
@@ -122,7 +123,7 @@ export default function AdminLoginPage() {
         </form>
 
         <div className="text-center">
-          <Link href="/" className="text-xs text-brand-surface/60 hover:text-brand-surface smooth-transition">
+          <Link href="/" className="text-xs text-brand-surface/90 hover:text-brand-surface smooth-transition">
             &larr; Kembali ke Beranda Toko
           </Link>
         </div>

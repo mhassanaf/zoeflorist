@@ -185,11 +185,11 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
       <div className="bg-brand-surface border-b border-brand-neutral-1/10 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="grid grid-cols-2 sm:flex sm:items-center gap-x-6 gap-y-2 flex-wrap">
           <div>
-            <span className="block text-[10px] uppercase tracking-wider text-brand-primary/60 font-semibold font-sans">ID Pesanan</span>
+            <span className="block text-[10px] uppercase tracking-wider text-brand-primary/80 font-semibold font-sans">ID Pesanan</span>
             <span className="text-xs font-mono font-semibold text-brand-primary">{order.id}</span>
           </div>
           <div>
-            <span className="block text-[10px] uppercase tracking-wider text-brand-primary/60 font-semibold font-sans">Tanggal</span>
+            <span className="block text-[10px] uppercase tracking-wider text-brand-primary/80 font-semibold font-sans">Tanggal</span>
             <span className="text-xs font-semibold text-brand-primary">
               {new Date(order.created_at).toLocaleDateString('id-ID', {
                 day: 'numeric',
@@ -199,17 +199,17 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
             </span>
           </div>
           <div>
-            <span className="block text-[10px] uppercase tracking-wider text-brand-primary/60 font-semibold font-sans">Metode Bayar</span>
+            <span className="block text-[10px] uppercase tracking-wider text-brand-primary/80 font-semibold font-sans">Metode Bayar</span>
             <span className="text-xs font-semibold text-brand-primary">
               {order.payment_method === 'Bank Transfer' ? 'Transfer BCA' : order.payment_method === 'E-wallet' ? 'E-Wallet (Dana/GoPay)' : order.payment_method}
             </span>
           </div>
         </div>
         
-        {/* Badges Container */}
+          {/* Badges Container */}
         <div className="w-full sm:w-auto flex justify-between sm:justify-end items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] uppercase tracking-wider text-brand-primary/55 font-bold">Bayar:</span>
+            <span className="text-[10px] uppercase tracking-wider text-brand-primary/80 font-bold">Bayar:</span>
             <span
               className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
                 paymentStatusColors[order.payment_status || 'Unpaid'] || 'bg-zinc-100 text-zinc-800'
@@ -222,7 +222,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] uppercase tracking-wider text-brand-primary/55 font-bold">Proses:</span>
+            <span className="text-[10px] uppercase tracking-wider text-brand-primary/80 font-bold">Proses:</span>
             <span
               className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
                 statusColors[order.status] || 'bg-zinc-100 text-zinc-800'
@@ -240,7 +240,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
           onClick={() => setIsExpanded(true)}
           className="px-6 py-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white hover:bg-brand-surface/10 smooth-transition cursor-pointer group"
         >
-          <div className="text-xs text-brand-primary/80 line-clamp-1 max-w-xl">
+          <div className="text-xs text-brand-primary line-clamp-1 max-w-xl">
             <span className="font-semibold text-brand-primary">Buket:</span>{' '}
             {order.order_items?.map((item: any) => `${item.products?.name || 'Produk'} (${item.quantity}x)`).join(', ')}
           </div>
@@ -265,6 +265,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                 e.stopPropagation()
                 setIsExpanded(true)
               }}
+              aria-label="Buka detail pesanan"
               className="px-4 py-1.5 bg-brand-surface border border-brand-neutral-1/30 hover:bg-brand-neutral-1/25 rounded-full text-[10px] font-bold uppercase tracking-wider text-brand-primary shadow-sm smooth-transition cursor-pointer"
             >
               Buka Detail &darr;
@@ -283,6 +284,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                     src={item.products?.image_url || '/placeholder.png'}
                     alt={item.products?.name || 'Bunga'}
                     fill
+                    sizes="64px"
                     className="object-cover"
                   />
                 </div>
@@ -291,7 +293,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                     <h4 className="text-sm font-semibold text-brand-primary">
                       {item.products?.name || 'Produk Dihapus'}
                     </h4>
-                    <p className="text-xs text-brand-primary/60 font-sans mt-0.5">
+                    <p className="text-xs text-brand-primary/80 font-sans mt-0.5">
                       Ukuran: {item.products?.size || '-'}
                     </p>
                     {order.status === 'Completed' && item.products && (
@@ -306,7 +308,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                     )}
                   </div>
                   <div className="flex items-center justify-between w-full sm:w-auto sm:gap-10">
-                    <span className="text-xs text-brand-primary/70 font-sans">
+                    <span className="text-xs text-brand-primary/80 font-sans">
                       {item.quantity} x Rp {Number(item.price).toLocaleString('id-ID')}
                     </span>
                     <span className="text-sm font-semibold text-brand-primary font-sans">
@@ -320,7 +322,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
 
           {/* Card Footer (Shipping and Total Info) */}
           <div className="bg-brand-surface/30 border-t border-brand-neutral-1/10 px-6 py-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-            <div className="text-xs text-brand-primary/70 max-w-md space-y-1">
+            <div className="text-xs text-brand-primary/80 max-w-md space-y-1">
               <div>
                 <span className="font-semibold text-brand-primary">Alamat Kirim: </span>
                 {order.shipping_name} ({order.shipping_phone}) - {order.shipping_address}
@@ -335,11 +337,11 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
               )}
             </div>
             <div className="w-full md:w-auto flex flex-col items-end gap-1.5 border-t md:border-t-0 border-brand-neutral-1/10 pt-4 md:pt-0">
-              <div className="flex justify-between md:justify-end w-full md:w-auto gap-10 text-xs text-brand-primary/60">
+              <div className="flex justify-between md:justify-end w-full md:w-auto gap-10 text-xs text-brand-primary/80">
                 <span>Subtotal Buket:</span>
                 <span>Rp {Number(order.shipping_courier === 'Pending' ? order.total_amount : (Number(order.total_amount) - Number(order.shipping_fee || 0))).toLocaleString('id-ID')}</span>
               </div>
-              <div className="flex justify-between md:justify-end w-full md:w-auto gap-10 text-xs text-brand-primary/60">
+              <div className="flex justify-between md:justify-end w-full md:w-auto gap-10 text-xs text-brand-primary/80">
                 <span>Ongkos Kirim:</span>
                 {order.shipping_courier === 'Pending' ? (
                   <span className="text-brand-accent-bold italic font-medium font-sans">Menunggu Penetapan Admin</span>
@@ -400,7 +402,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                     </div>
                     <div className="space-y-1.5">
                       <span className="block text-xs font-bold text-amber-800 uppercase tracking-wider font-sans">Menunggu Penentuan Ongkir</span>
-                      <p className="text-xs text-brand-primary/70 font-sans leading-relaxed">
+                      <p className="text-xs text-brand-primary/80 font-sans leading-relaxed">
                         Staf admin kami sedang meninjau alamat pengiriman Anda untuk menghitung ongkos kirim secara manual. Informasi rekening akan otomatis terbuka.
                       </p>
                     </div>
@@ -416,8 +418,8 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                       </svg>
                     </div>
                     <div className="space-y-1.5">
-                      <span className="block text-xs font-bold text-zinc-500 uppercase tracking-wider font-sans">Formulir Terkunci</span>
-                      <p className="text-xs text-brand-primary/50 font-sans leading-relaxed">
+                      <span className="block text-xs font-bold text-zinc-650 uppercase tracking-wider font-sans">Formulir Terkunci</span>
+                      <p className="text-xs text-brand-primary/80 font-sans leading-relaxed">
                         Formulir unggah bukti transfer akan aktif setelah nominal pembayaran final (termasuk ongkir) ditetapkan.
                       </p>
                     </div>
@@ -430,8 +432,8 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                 {(!order.payment_status || order.payment_status === 'Unpaid' || order.payment_status === 'Rejected') && (
                   <div className="bg-white p-4 rounded-xl border border-brand-neutral-1/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 animate-fade-in">
                     <div className="text-left">
-                      <span className="text-[10px] uppercase tracking-wider text-brand-primary/50 font-bold block">Pilih Opsi Pengantaran:</span>
-                      <p className="text-xs text-brand-primary/70 font-sans mt-0.5">
+                      <span className="text-[10px] uppercase tracking-wider text-brand-primary/80 font-bold block">Pilih Opsi Pengantaran:</span>
+                      <p className="text-xs text-brand-primary/80 font-sans mt-0.5">
                         Anda dapat memilih untuk dikirim ke alamat atau diambil langsung ke toko (pickup).
                       </p>
                     </div>
@@ -466,7 +468,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                 
                 {/* If already paid or waiting verification, just display selected method */}
                 {(order.payment_status === 'Waiting Verification' || order.payment_status === 'Paid') && (
-                  <div className="bg-white p-4 rounded-xl border border-brand-neutral-1/10 text-left text-xs text-brand-primary/70 animate-fade-in">
+                  <div className="bg-white p-4 rounded-xl border border-brand-neutral-1/10 text-left text-xs text-brand-primary/80 animate-fade-in">
                     <span className="font-semibold text-brand-primary">Opsi Pengantaran Terpilih: </span>
                     <span className="font-bold text-brand-accent-bold uppercase tracking-wider font-sans bg-brand-accent-soft/20 px-2 py-0.5 rounded text-[10px]">
                       {order.shipping_courier?.startsWith('Kirim:') ? 'Kirim ke Alamat (Delivery)' : 'Ambil di Toko (Pickup)'}
@@ -480,17 +482,17 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                     <div className="bg-white p-5 rounded-2xl border border-brand-neutral-1/15 shadow-inner flex flex-col justify-between h-auto md:h-[450px] transition-all duration-500 ease-in-out">
                       <div className="space-y-4">
                         <div>
-                          <span className="text-[10px] uppercase tracking-wider text-brand-primary/55 font-bold block">Nominal Harus Dibayar:</span>
+                          <span className="text-[10px] uppercase tracking-wider text-brand-primary/80 font-bold block">Nominal Harus Dibayar:</span>
                           <span className="text-xl font-mono font-bold text-brand-accent-bold">
                             Rp {Number(order.total_amount).toLocaleString('id-ID')}
                           </span>
-                          <span className="block text-[9px] text-brand-primary/40 font-semibold mt-1">
+                          <span className="block text-[9px] text-brand-primary/70 font-semibold mt-1">
                             *Pastikan nominal transfer sama persis hingga digit terakhir.
                           </span>
                         </div>
 
                         <div className="border-t border-brand-neutral-1/10 pt-4">
-                          <span className="text-[10px] uppercase tracking-wider text-brand-primary/55 font-bold block mb-2">Instruksi Pembayaran:</span>
+                          <span className="text-[10px] uppercase tracking-wider text-brand-primary/80 font-bold block mb-2">Instruksi Pembayaran:</span>
                           
                           {/* Method BCA */}
                           {order.payment_method === 'Bank Transfer' && (
@@ -501,17 +503,18 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                                 </div>
                                 <div className="flex-grow">
                                   <span className="block text-xs font-semibold text-brand-primary font-mono">1672806768</span>
-                                  <span className="block text-[10px] text-brand-primary/60">a/n zoeflorist</span>
+                                  <span className="block text-[10px] text-brand-primary/80">a/n zoeflorist</span>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => handleCopy('1672806768')}
+                                  aria-label="Salin nomor rekening"
                                   className="text-[10px] uppercase font-bold tracking-wider text-brand-accent-bold hover:underline cursor-pointer focus:outline-none hover:scale-105 active:scale-95 smooth-transition"
                                 >
                                   {copiedText ? 'Disalin!' : 'Salin Rek'}
                                 </button>
                               </div>
-                              <p className="text-[10px] text-brand-primary/70 leading-relaxed">
+                              <p className="text-[10px] text-brand-primary/80 leading-relaxed">
                                 Silakan lakukan transfer antar bank ke rekening Bank BCA di atas, lalu unggah bukti transfer di form sebelah kanan.
                               </p>
                             </div>
@@ -526,17 +529,18 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                                 </div>
                                 <div className="flex-grow">
                                   <span className="block text-xs font-semibold text-brand-primary font-mono">085817112126</span>
-                                  <span className="block text-[10px] text-brand-primary/60">a/n zoeflorist</span>
+                                  <span className="block text-[10px] text-brand-primary/80">a/n zoeflorist</span>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => handleCopy('085817112126')}
+                                  aria-label="Salin nomor e-wallet"
                                   className="text-[10px] uppercase font-bold tracking-wider text-brand-accent-bold hover:underline cursor-pointer focus:outline-none hover:scale-105 active:scale-95 smooth-transition"
                                 >
                                   {copiedText ? 'Disalin!' : 'Salin No'}
                                 </button>
                               </div>
-                              <p className="text-[10px] text-brand-primary/70 leading-relaxed">
+                              <p className="text-[10px] text-brand-primary/80 leading-relaxed">
                                 Silakan lakukan transfer saldo e-wallet Dana atau GoPay Anda ke nomor di atas, kemudian unggah struk transaksinya.
                               </p>
                             </div>
@@ -550,10 +554,11 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                                   src="/qris.png"
                                   alt="QRIS zoeflorist"
                                   fill
+                                  sizes="(max-width: 640px) 150px, 176px"
                                   className="object-contain p-1"
                                 />
                               </div>
-                              <p className="text-[10px] text-brand-primary/70 leading-relaxed text-center font-sans">
+                              <p className="text-[10px] text-brand-primary/80 leading-relaxed text-center font-sans">
                                 Pindai kode QRIS di atas dengan aplikasi bank atau e-wallet pilihan Anda.
                               </p>
                             </div>
@@ -565,7 +570,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                     {/* Right: Upload Form */}
                     <form onSubmit={handleUploadSubmit} className="bg-white p-5 rounded-2xl border border-brand-neutral-1/15 shadow-inner flex flex-col justify-between gap-4 h-auto md:h-[450px] transition-all duration-500 ease-in-out">
                       <div className="flex flex-col flex-grow gap-2.5">
-                        <span className="text-[10px] uppercase tracking-wider text-brand-primary/55 font-bold block">Unggah Bukti Transfer:</span>
+                        <span className="text-[10px] uppercase tracking-wider text-brand-primary/80 font-bold block">Unggah Bukti Transfer:</span>
                         
                         {!previewUrl ? (
                           <div className="relative border border-dashed border-brand-neutral-1/80 rounded-xl p-5 bg-brand-surface/30 hover:bg-brand-surface/60 smooth-transition flex flex-col items-center justify-center cursor-pointer flex-grow min-h-[200px] hover:scale-[1.01]">
@@ -574,13 +579,14 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                               accept="image/*"
                               required
                               onChange={handleFileChange}
+                              aria-label="Pilih file bukti transfer"
                               className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
                             />
-                            <svg className="w-10 h-10 text-brand-primary/40 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-10 h-10 text-brand-primary/60 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
-                            <span className="text-xs font-semibold text-brand-primary/70 text-center">Pilih Gambar Struk/Bukti Transfer</span>
-                            <span className="text-[9px] text-brand-primary/40 text-center mt-1">Format gambar .png, .jpg (Maksimal 5MB)</span>
+                            <span className="text-xs font-semibold text-brand-primary/80 text-center">Pilih Gambar Struk/Bukti Transfer</span>
+                            <span className="text-[9px] text-brand-primary/70 text-center mt-1">Format gambar .png, .jpg (Maksimal 5MB)</span>
                           </div>
                         ) : (
                           <div className="relative border border-dashed border-brand-neutral-1/30 rounded-xl p-4 bg-brand-surface/10 flex flex-col items-center justify-center gap-4 flex-grow min-h-[200px] animate-fade-in">
@@ -589,16 +595,18 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                                 src={previewUrl}
                                 alt="Pratinjau Bukti"
                                 fill
+                                sizes="112px"
                                 className="object-cover"
                               />
                             </div>
                             <div className="flex items-center gap-3 w-full justify-center flex-wrap">
                               <span className="text-xs font-semibold text-brand-primary truncate max-w-[150px]">{imageFile?.name}</span>
-                              <span className="text-[10px] text-brand-primary/45">({(imageFile!.size / 1024 / 1024).toFixed(2)} MB)</span>
+                              <span className="text-[10px] text-brand-primary/70">({(imageFile!.size / 1024 / 1024).toFixed(2)} MB)</span>
                               <button
                                 type="button"
                                 onClick={handleClearFile}
-                                className="p-1.5 rounded-full hover:bg-brand-surface text-brand-primary/50 hover:text-brand-accent-bold smooth-transition cursor-pointer hover:scale-105 active:scale-95"
+                                aria-label="Hapus file bukti transfer"
+                                className="p-1.5 rounded-full hover:bg-brand-surface text-brand-primary/70 hover:text-brand-accent-bold smooth-transition cursor-pointer hover:scale-105 active:scale-95"
                               >
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
@@ -626,11 +634,12 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                           src={order.payment_proof_url}
                           alt="Bukti Transfer Pengguna"
                           fill
+                          sizes="96px"
                           className="object-cover"
                           unoptimized
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[10px] text-brand-primary/40 font-sans">No Image</div>
+                        <div className="w-full h-full flex items-center justify-center text-[10px] text-brand-primary/70 font-sans">No Image</div>
                       )}
                     </div>
                     <div className="flex-grow space-y-2 text-center sm:text-left">
@@ -651,7 +660,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
                     </div>
                     <div className="flex-grow text-center sm:text-left">
                       <h5 className="text-xs font-bold text-green-800 font-sans">Pembayaran Terverifikasi Lunas</h5>
-                      <p className="text-xs text-brand-primary/70 mt-1 leading-relaxed font-sans">
+                      <p className="text-xs text-brand-primary/80 mt-1 leading-relaxed font-sans">
                         Transaksi ini telah diselesaikan. Staf kami sedang merangkai dan memproses pengiriman bouquet bunga pesanan Anda.
                       </p>
                     </div>
@@ -666,6 +675,7 @@ export default function OrderCardClient({ order: initialOrder, userReviews }: Or
             <button
               type="button"
               onClick={() => setIsExpanded(false)}
+              aria-label="Tutup detail pesanan"
               className="px-4 py-1.5 bg-white border border-brand-neutral-1/30 hover:bg-brand-surface rounded-full text-[10px] font-bold uppercase tracking-wider text-brand-primary shadow-sm smooth-transition cursor-pointer"
             >
               Tutup Detail &uarr;

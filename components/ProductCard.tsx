@@ -234,6 +234,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
         <button
           onClick={handleFavoriteClick}
           disabled={isPending}
+          aria-label={isFavorite ? 'Hapus dari favorit' : 'Tambah ke favorit'}
           className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 p-1.5 sm:p-2.5 rounded-full bg-white/80 backdrop-blur hover:bg-white text-brand-primary hover:text-brand-accent-bold shadow-sm hover:shadow smooth-transition z-10 cursor-pointer hover:scale-[1.08]"
         >
           <svg
@@ -308,6 +309,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
               {/* Details Modal Trigger Button */}
               <button
                 onClick={() => setIsOpenDetail(true)}
+                aria-label={`Lihat detail ${product.name}`}
                 className="flex-1 border border-brand-primary hover:bg-brand-primary/5 text-brand-primary py-1.5 sm:py-2 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider smooth-transition focus:outline-none cursor-pointer flex items-center justify-center gap-0.5"
               >
                 <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -319,6 +321,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
               {/* Buy Now Button */}
               <button
                 onClick={(e) => handleBuyNow(e)}
+                aria-label={`Beli ${product.name}`}
                 className="flex-1 bg-brand-accent-bold hover:bg-brand-accent-bold/90 text-white py-1.5 sm:py-2 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider smooth-transition focus:outline-none cursor-pointer flex items-center justify-center gap-1 shadow-sm hover:scale-[1.02]"
               >
                 <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -341,10 +344,11 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
           />
           {/* Modal Content container */}
           <div className="fixed inset-0 z-[10000] flex items-center justify-center p-4 pointer-events-none">
-            <div className="pointer-events-auto bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-brand-neutral-1/20 shadow-2xl overflow-y-auto max-h-[90vh] animate-fade-in-up flex flex-col relative">
+            <div role="dialog" aria-modal="true" aria-label={`Detail produk ${product.name}`} className="pointer-events-auto bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-brand-neutral-1/20 shadow-2xl overflow-y-auto max-h-[90vh] animate-fade-in-up flex flex-col relative">
               {/* Close Button */}
               <button
                 onClick={() => setIsOpenDetail(false)}
+                aria-label="Tutup detail produk"
                 className="absolute top-4 right-4 text-brand-primary/50 hover:text-brand-accent-bold text-2xl font-bold focus:outline-none cursor-pointer z-10 w-8 h-8 flex items-center justify-center rounded-full bg-brand-surface/85 smooth-transition shadow-sm"
               >
                 &times;
@@ -393,7 +397,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
                       <span className="font-serif text-base font-bold text-brand-accent-bold">
                         Rp {product.price.toLocaleString('id-ID')}
                       </span>
-                      <span className={`text-[10px] font-semibold ${product.stock > 0 ? 'text-green-600' : 'text-brand-accent-bold'}`}>
+                      <span className={`text-[10px] font-semibold ${product.stock > 0 ? 'text-emerald-800' : 'text-brand-accent-bold'}`}>
                         {product.stock > 0 ? `Tersedia: ${product.stock} stok` : 'Stok Habis'}
                       </span>
                     </div>
@@ -425,6 +429,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
                                   e.preventDefault()
                                   if (localQty > 1) setLocalQty(prev => prev - 1)
                                 }}
+                                aria-label="Kurangi jumlah"
                                 className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-brand-primary hover:text-brand-accent-bold hover:bg-brand-neutral-1/10 smooth-transition cursor-pointer text-sm"
                               >
                                 &minus;
@@ -437,6 +442,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
                                   if (localQty < product.stock) setLocalQty(prev => prev + 1)
                                   else showToast(`Batas stok tercapai. Tersedia: ${product.stock}`, 'error')
                                 }}
+                                aria-label="Tambah jumlah"
                                 className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-brand-primary hover:text-brand-accent-bold hover:bg-brand-neutral-1/10 smooth-transition cursor-pointer text-sm"
                               >
                                 &#43;
@@ -484,6 +490,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
                                 e.preventDefault()
                                 updateCartQuantity(quantityInCart - 1)
                               }}
+                              aria-label="Kurangi jumlah"
                               className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-brand-primary hover:text-brand-accent-bold hover:bg-brand-neutral-1/10 smooth-transition cursor-pointer text-xs"
                             >
                               &minus;
@@ -499,6 +506,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
                                   showToast(`Batas stok tercapai. Tersedia: ${product.stock}`, 'error')
                                 }
                               }}
+                              aria-label="Tambah jumlah"
                               className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-brand-primary hover:text-brand-accent-bold hover:bg-brand-neutral-1/10 smooth-transition cursor-pointer text-xs"
                             >
                               &#43;

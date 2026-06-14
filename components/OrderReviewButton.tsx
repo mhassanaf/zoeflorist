@@ -94,28 +94,29 @@ export default function OrderReviewButton({
           />
 
           {/* Modal Container */}
-          <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-brand-neutral-1/10 animate-fade-in-up z-10 p-5 sm:p-7 my-auto transform transition-all">
+          <div role="dialog" aria-modal="true" aria-label="Dialog ulasan produk" className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-brand-neutral-1/10 animate-fade-in-up z-10 p-5 sm:p-7 my-auto transform transition-all">
             {/* Close Button */}
             <button
-              type="button"
-              onClick={handleClose}
-              disabled={isPending}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-brand-surface text-brand-primary/40 hover:text-brand-primary disabled:opacity-30 smooth-transition cursor-pointer"
-            >
+               type="button"
+               onClick={handleClose}
+               disabled={isPending}
+               aria-label="Tutup dialog ulasan"
+               className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-brand-surface text-brand-primary/60 hover:text-brand-primary disabled:opacity-30 smooth-transition cursor-pointer"
+             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
 
-            {/* Modal Title */}
-            <div className="mb-4 text-left">
-              <h3 className="font-serif text-xl font-bold text-brand-primary tracking-tight">
-                {initialReview ? 'Perbarui Ulasan Anda' : 'Berikan Ulasan'}
-              </h3>
-              <p className="text-[11px] text-brand-primary/60 font-sans mt-0.5 leading-relaxed">
-                Bagikan pengalaman Anda tentang keindahan buket bunga kami.
-              </p>
-            </div>
+             {/* Modal Title */}
+             <div className="mb-4 text-left">
+               <h3 className="font-serif text-xl font-bold text-brand-primary tracking-tight">
+                 {initialReview ? 'Perbarui Ulasan Anda' : 'Berikan Ulasan'}
+               </h3>
+               <p className="text-[11px] text-brand-primary/85 font-sans mt-0.5 leading-relaxed">
+                 Bagikan pengalaman Anda tentang keindahan buket bunga kami.
+               </p>
+             </div>
 
             {/* Product Summary */}
             <div className="flex gap-3 p-2.5 bg-brand-surface rounded-2xl border border-brand-neutral-1/10 mb-4 items-center text-left">
@@ -124,6 +125,7 @@ export default function OrderReviewButton({
                   src={productImage || '/placeholder.png'}
                   alt={productName}
                   fill
+                  sizes="44px"
                   className="object-cover"
                 />
               </div>
@@ -144,23 +146,24 @@ export default function OrderReviewButton({
 
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Star Rating Card */}
-              <div className="flex flex-col items-center justify-center py-3 bg-brand-surface/60 rounded-2xl border border-brand-neutral-1/5">
-                <span className="text-[9px] uppercase tracking-widest text-brand-primary/50 font-bold mb-1.5 font-sans">
-                  Rating Produk
-                </span>
-                <div className="flex gap-1">
+               <div className="flex flex-col items-center justify-center py-3 bg-brand-surface/60 rounded-2xl border border-brand-neutral-1/5">
+                 <span className="text-[9px] uppercase tracking-widest text-brand-primary/80 font-bold mb-1.5 font-sans">
+                   Rating Produk
+                 </span>
+                 <div className="flex gap-1">
                   {[1, 2, 3, 4, 5].map((star) => {
                     const isLit = hoveredRating !== null ? star <= hoveredRating : star <= rating
                     return (
-                      <button
-                        key={star}
-                        type="button"
-                        disabled={isPending}
-                        onClick={() => setRating(star)}
-                        onMouseEnter={() => setHoveredRating(star)}
-                        onMouseLeave={() => setHoveredRating(null)}
-                        className="p-1 smooth-transition transform active:scale-95 disabled:scale-100 disabled:opacity-60 cursor-pointer"
-                      >
+                       <button
+                         key={star}
+                         type="button"
+                         disabled={isPending}
+                         onClick={() => setRating(star)}
+                         onMouseEnter={() => setHoveredRating(star)}
+                         onMouseLeave={() => setHoveredRating(null)}
+                         aria-label={`Beri rating ${star} bintang`}
+                         className="p-1 smooth-transition transform active:scale-95 disabled:scale-100 disabled:opacity-60 cursor-pointer"
+                       >
                         <svg
                           className={`w-7 h-7 smooth-transition ${
                             isLit
@@ -192,10 +195,10 @@ export default function OrderReviewButton({
               </div>
 
               {/* Comment Textarea */}
-              <div className="text-left">
-                <label htmlFor="comment" className="block text-[10px] font-bold text-brand-primary/60 uppercase tracking-widest mb-1.5 font-sans">
-                  Komentar Ulasan
-                </label>
+               <div className="text-left">
+                 <label htmlFor="comment" className="block text-[10px] font-bold text-brand-primary/80 uppercase tracking-widest mb-1.5 font-sans">
+                   Komentar Ulasan
+                 </label>
                 <textarea
                   id="comment"
                   rows={4}

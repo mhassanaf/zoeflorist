@@ -72,7 +72,7 @@ export default async function AdminDashboardPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-brand-neutral-1/20 pb-6 mb-6 gap-4">
         <div>
           <h1 className="font-serif text-3xl font-bold text-brand-primary">Dashboard Administrator</h1>
-          <p className="text-sm text-brand-primary/60 mt-1 font-sans">Panel kelola operasional Zoéflorist</p>
+          <p className="text-sm text-brand-primary/85 mt-1 font-sans">Panel kelola operasional Zoéflorist</p>
         </div>
         
         {/* Admin Navigation */}
@@ -96,35 +96,35 @@ export default async function AdminDashboardPage() {
       {/* Analytics Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <div className="bg-white p-6 rounded-2xl border border-brand-neutral-1/10 shadow-sm flex flex-col justify-between">
-          <span className="text-xs uppercase tracking-wider text-brand-primary/60 font-semibold font-sans">Total Penjualan</span>
+          <span className="text-xs uppercase tracking-wider text-brand-primary/85 font-semibold font-sans">Total Penjualan</span>
           <span className="font-serif text-2xl font-bold text-brand-accent-bold mt-2">
             Rp {Number(stats.totalSales).toLocaleString('id-ID')}
           </span>
-          <span className="text-[10px] text-green-600 mt-2 font-semibold font-sans">Transaksi Selesai & Berjalan</span>
+          <span className="text-[10px] text-green-700 mt-2 font-semibold font-sans">Transaksi Selesai & Berjalan</span>
         </div>
 
         <div className="bg-white p-6 rounded-2xl border border-brand-neutral-1/10 shadow-sm flex flex-col justify-between">
-          <span className="text-xs uppercase tracking-wider text-brand-primary/60 font-semibold font-sans">Pesanan Aktif</span>
+          <span className="text-xs uppercase tracking-wider text-brand-primary/85 font-semibold font-sans">Pesanan Aktif</span>
           <span className="font-serif text-3xl font-bold text-brand-primary mt-2">
             {stats.activeOrdersCount}
           </span>
-          <span className="text-[10px] text-amber-600 mt-2 font-semibold font-sans">Status Pending & Processing</span>
+          <span className="text-[10px] text-amber-700 mt-2 font-semibold font-sans">Status Pending & Processing</span>
         </div>
 
         <div className="bg-white p-6 rounded-2xl border border-brand-neutral-1/10 shadow-sm flex flex-col justify-between">
-          <span className="text-xs uppercase tracking-wider text-brand-primary/60 font-semibold font-sans">Jumlah Pelanggan</span>
+          <span className="text-xs uppercase tracking-wider text-brand-primary/85 font-semibold font-sans">Jumlah Pelanggan</span>
           <span className="font-serif text-3xl font-bold text-brand-primary mt-2">
             {stats.customerCount}
           </span>
-          <span className="text-[10px] text-brand-primary/60 mt-2 font-sans">User Terdaftar</span>
+          <span className="text-[10px] text-brand-primary/80 mt-2 font-sans">User Terdaftar</span>
         </div>
 
         <div className="bg-white p-6 rounded-2xl border border-brand-neutral-1/10 shadow-sm flex flex-col justify-between">
-          <span className="text-xs uppercase tracking-wider text-brand-primary/60 font-semibold font-sans">Total Bunga</span>
+          <span className="text-xs uppercase tracking-wider text-brand-primary/85 font-semibold font-sans">Total Bunga</span>
           <span className="font-serif text-3xl font-bold text-brand-primary mt-2">
             {stats.productCount}
           </span>
-          <span className="text-[10px] text-brand-primary/60 mt-2 font-sans">Bouquet dalam Katalog</span>
+          <span className="text-[10px] text-brand-primary/80 mt-2 font-sans">Bouquet dalam Katalog</span>
         </div>
       </div>
 
@@ -144,7 +144,7 @@ export default async function AdminDashboardPage() {
           {recentOrders.length > 0 ? (
             <table className="w-full min-w-[800px] text-left border-collapse font-sans">
               <thead>
-                <tr className="bg-brand-surface text-[10px] uppercase tracking-wider font-semibold text-brand-primary/70 border-b border-brand-neutral-1/10">
+                <tr className="bg-brand-surface text-[10px] uppercase tracking-wider font-semibold text-brand-primary/85 border-b border-brand-neutral-1/10">
                   <th className="py-4 px-6">ID Pesanan</th>
                   <th className="py-4 px-6">Pelanggan</th>
                   <th className="py-4 px-6">Tanggal</th>
@@ -158,7 +158,7 @@ export default async function AdminDashboardPage() {
                     <td className="py-4 px-6 font-mono text-xs font-semibold text-brand-primary">{order.id}</td>
                     <td className="py-4 px-6">
                       <div className="font-semibold">{order.profiles?.name || 'Pelanggan'}</div>
-                      <div className="text-xs text-brand-primary/60">{order.profiles?.email}</div>
+                      <div className="text-xs text-brand-primary/80">{order.profiles?.email}</div>
                     </td>
                     <td className="py-4 px-6">
                       {new Date(order.created_at).toLocaleDateString('id-ID', {
@@ -190,7 +190,7 @@ export default async function AdminDashboardPage() {
               </tbody>
             </table>
           ) : (
-            <div className="text-center py-12 text-brand-primary/50 font-sans">
+            <div className="text-center py-12 text-brand-primary/80 font-sans">
               Belum ada pesanan masuk.
             </div>
           )}

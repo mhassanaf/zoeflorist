@@ -73,7 +73,7 @@ export default function Navbar({ profile }: NavbarProps) {
   const showCart = profile && profile.role === 'user'
 
   return (
-    <nav className="sticky top-0 z-50 glass-panel border-b border-brand-primary/10">
+    <nav aria-label="Navigasi utama" className="sticky top-0 z-50 glass-panel border-b border-brand-primary/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20">
           {/* Logo */}
@@ -122,6 +122,7 @@ export default function Navbar({ profile }: NavbarProps) {
             {showCart && (
               <Link
                 href="/keranjang"
+                aria-label="Keranjang belanja"
                 className="relative p-2.5 text-brand-primary hover:text-brand-accent-bold smooth-transition cursor-pointer mr-2 hover:scale-105"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -137,7 +138,7 @@ export default function Navbar({ profile }: NavbarProps) {
 
             {profile ? (
               <div className="flex items-center space-x-4">
-                <span className="text-xs text-brand-primary/70 font-medium">
+                <span className="text-xs text-brand-primary/85 font-medium">
                   Halo, <span className="font-semibold text-brand-primary">{profile.name}</span>
                 </span>
                 <button
@@ -162,6 +163,7 @@ export default function Navbar({ profile }: NavbarProps) {
             {showCart && (
               <Link
                 href="/keranjang"
+                aria-label="Keranjang belanja"
                 className="relative p-2.5 text-brand-primary hover:text-brand-accent-bold smooth-transition cursor-pointer"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -178,6 +180,7 @@ export default function Navbar({ profile }: NavbarProps) {
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? 'Tutup menu' : 'Buka menu'}
+              aria-expanded={isOpen}
               className="text-brand-primary hover:text-brand-accent-bold focus:outline-none p-2 rounded-md smooth-transition"
             >
               <svg className="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
@@ -203,7 +206,7 @@ export default function Navbar({ profile }: NavbarProps) {
               className={`block px-3 py-2.5 rounded-lg text-base font-medium smooth-transition ${
                 isActive(link.href)
                   ? 'bg-brand-accent-soft/20 text-brand-accent-bold font-semibold'
-                  : 'text-brand-primary/80 hover:bg-brand-primary/5 hover:text-brand-primary'
+                  : 'text-brand-primary/90 hover:bg-brand-primary/5 hover:text-brand-primary'
               }`}
             >
               {link.name}
@@ -223,7 +226,7 @@ export default function Navbar({ profile }: NavbarProps) {
           <div className="pt-4 border-t border-brand-primary/10">
             {profile ? (
               <div className="space-y-3 px-3">
-                <p className="text-sm text-brand-primary/70">
+                <p className="text-sm text-brand-primary/85">
                   Masuk sebagai: <span className="font-semibold text-brand-primary">{profile.name}</span>
                 </p>
                 <button

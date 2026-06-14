@@ -90,6 +90,7 @@ export default function CatalogClient({ initialProducts, favoritesMap, isLoggedI
               placeholder="Cari bouquet..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Cari bouquet bunga"
               className="w-full px-4 py-2.5 bg-brand-surface border border-brand-neutral-1/40 rounded-full text-sm text-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-accent-soft smooth-transition"
             />
           </div>
@@ -104,7 +105,7 @@ export default function CatalogClient({ initialProducts, favoritesMap, isLoggedI
                   className={`text-left px-3 py-2 rounded-lg text-sm font-medium smooth-transition cursor-pointer ${
                     selectedSize === size
                       ? 'bg-brand-accent-soft/20 text-brand-accent-bold font-semibold'
-                      : 'text-brand-primary/75 hover:bg-brand-surface hover:text-brand-primary'
+                      : 'text-brand-primary/85 hover:bg-brand-surface hover:text-brand-primary'
                   }`}
                 >
                   {size}
@@ -127,6 +128,7 @@ export default function CatalogClient({ initialProducts, favoritesMap, isLoggedI
                 placeholder="Cari bouquet..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Cari bouquet bunga"
                 className="w-full px-4 py-2.5 bg-brand-surface border border-brand-neutral-1/40 rounded-full text-xs focus:outline-none focus:ring-1 focus:ring-brand-accent-soft text-brand-primary"
               />
             </div>
@@ -136,6 +138,7 @@ export default function CatalogClient({ initialProducts, favoritesMap, isLoggedI
               {/* Mobile Filter Toggle */}
               <button
                 onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
+                aria-expanded={mobileFiltersOpen}
                 className={`flex-1 lg:hidden h-10 flex items-center justify-center gap-2 border px-4 rounded-full text-[11px] font-bold uppercase tracking-wider smooth-transition cursor-pointer ${
                   mobileFiltersOpen
                     ? 'bg-brand-accent-soft/20 border-brand-accent-soft text-brand-accent-bold'
@@ -149,16 +152,17 @@ export default function CatalogClient({ initialProducts, favoritesMap, isLoggedI
               </button>
 
               {/* Desktop Results Count */}
-              <div className="hidden lg:block text-xs font-bold uppercase tracking-wider text-brand-primary/60">
+              <div className="hidden lg:block text-xs font-bold uppercase tracking-wider text-brand-primary/80">
                 Menampilkan {sortedProducts.length} Produk
               </div>
 
               {/* Sort Selector */}
               <div className="flex-1 lg:flex-none h-10 flex items-center justify-between gap-2 bg-brand-surface border border-brand-neutral-1/40 px-4 rounded-full text-xs text-brand-primary">
-                <span className="text-[10px] uppercase tracking-wider text-brand-primary/50 font-bold hidden sm:inline">Urutkan:</span>
+                <span className="text-[10px] uppercase tracking-wider text-brand-primary/75 font-bold hidden sm:inline">Urutkan:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
+                  aria-label="Urutkan produk"
                   className="bg-transparent border-none focus:outline-none text-[11px] font-bold uppercase tracking-wider text-brand-primary cursor-pointer w-full text-center lg:text-left"
                 >
                   <option value="newest">Terbaru</option>
@@ -173,11 +177,13 @@ export default function CatalogClient({ initialProducts, favoritesMap, isLoggedI
               <div className="lg:hidden border-t border-brand-neutral-1/10 pt-4 animate-fade-in">
                 {/* Ukuran Filter Select */}
                 <div className="flex flex-col gap-1.5 max-w-xs mx-auto">
-                  <label className="text-[9px] font-bold text-brand-primary/50 uppercase tracking-widest pl-1 text-center">Ukuran</label>
+                  <label htmlFor="size_select" className="text-[9px] font-bold text-brand-primary/80 uppercase tracking-widest pl-1 text-center">Ukuran</label>
                   <div className="h-10 flex items-center bg-brand-surface border border-brand-neutral-1/40 px-3 rounded-full text-xs text-brand-primary">
                     <select
+                      id="size_select"
                       value={selectedSize}
                       onChange={(e) => setSelectedSize(e.target.value)}
+                      aria-label="Filter ukuran bunga"
                       className="bg-transparent border-none focus:outline-none text-[11px] font-bold uppercase tracking-wider text-brand-primary cursor-pointer w-full text-center"
                     >
                       {SIZES.map((size) => (
@@ -210,7 +216,7 @@ export default function CatalogClient({ initialProducts, favoritesMap, isLoggedI
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <h3 className="font-serif text-xl font-bold text-brand-primary">Bunga Tidak Ditemukan</h3>
-              <p className="text-sm text-brand-primary/60 mt-1 font-sans">
+              <p className="text-sm text-brand-primary/85 mt-1 font-sans">
                 Cobalah mengubah kata kunci pencarian atau filter yang Anda gunakan.
               </p>
             </div>

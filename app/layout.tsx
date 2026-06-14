@@ -18,7 +18,6 @@ const inter = Inter({
   display: 'swap',
 })
 
-export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Zoéflorist — Organic Elegance Artisanal Bouquets',
@@ -65,7 +64,7 @@ export default async function RootLayout({
                 <span className="font-serif text-2xl font-bold tracking-tight text-brand-accent-soft">
                   Zoéflorist
                 </span>
-                <p className="text-sm text-brand-surface/75 max-w-xs font-sans">
+                <p className="text-sm text-brand-surface/90 max-w-xs font-sans">
                   Menyajikan keindahan alami lewat rangkaian bunga segar premium yang dirancang secara detail untuk momen berharga Anda.
                 </p>
               </div>

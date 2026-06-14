@@ -147,7 +147,7 @@ export default function CheckoutClient({ isLoggedIn }: CheckoutClientProps) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-32 flex flex-col items-center justify-center space-y-4 animate-fade-in">
         <div className="w-10 h-10 border-4 border-brand-accent-soft/30 border-t-brand-accent-bold rounded-full animate-spin"></div>
-        <p className="text-sm text-brand-primary/60 font-sans font-medium">
+        <p className="text-sm text-brand-primary/85 font-sans font-medium">
           Mempersiapkan laman checkout Anda...
         </p>
       </div>
@@ -163,7 +163,7 @@ export default function CheckoutClient({ isLoggedIn }: CheckoutClientProps) {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
         </svg>
         <h2 className="font-serif text-2xl font-bold text-brand-primary">Keranjang Belanja Kosong</h2>
-        <p className="text-sm text-brand-primary/60 mt-2 font-sans">
+        <p className="text-sm text-brand-primary/85 mt-2 font-sans">
           Anda belum menambahkan buket bunga apapun ke dalam keranjang.
         </p>
         <div className="mt-6">
@@ -195,7 +195,7 @@ export default function CheckoutClient({ isLoggedIn }: CheckoutClientProps) {
 
       <div className="mb-10">
         <h1 className="font-serif text-3xl font-bold text-brand-primary">Selesaikan Pesanan Anda</h1>
-        <p className="text-sm text-brand-primary/60 mt-2 font-sans">
+        <p className="text-sm text-brand-primary/85 mt-2 font-sans">
           Isi detail alamat pemesanan untuk proses pengantaran buket bunga Anda.
         </p>
       </div>
@@ -337,6 +337,7 @@ export default function CheckoutClient({ isLoggedIn }: CheckoutClientProps) {
                       src={item.image_url}
                       alt={item.name}
                       fill
+                      sizes="64px"
                       className="object-cover"
                     />
                   </div>
@@ -354,6 +355,7 @@ export default function CheckoutClient({ isLoggedIn }: CheckoutClientProps) {
                           type="button"
                           onClick={() => handleQuantityChange(index, -1)}
                           disabled={isPending}
+                          aria-label="Kurangi jumlah"
                           className="px-2 py-0.5 text-brand-primary hover:text-brand-accent-bold text-sm disabled:opacity-50 cursor-pointer"
                         >
                           &minus;
@@ -363,6 +365,7 @@ export default function CheckoutClient({ isLoggedIn }: CheckoutClientProps) {
                           type="button"
                           onClick={() => handleQuantityChange(index, 1)}
                           disabled={isPending}
+                          aria-label="Tambah jumlah"
                           className="px-2 py-0.5 text-brand-primary hover:text-brand-accent-bold text-sm disabled:opacity-50 cursor-pointer"
                         >
                           &#43;
@@ -372,7 +375,8 @@ export default function CheckoutClient({ isLoggedIn }: CheckoutClientProps) {
                         type="button"
                         onClick={() => handleRemove(index)}
                         disabled={isPending}
-                        className="text-xs text-brand-primary/50 hover:text-brand-accent-bold smooth-transition cursor-pointer"
+                        aria-label={`Hapus ${item.name} dari checkout`}
+                        className="text-xs text-brand-primary/70 hover:text-brand-accent-bold smooth-transition cursor-pointer"
                       >
                         Hapus
                       </button>
@@ -389,7 +393,7 @@ export default function CheckoutClient({ isLoggedIn }: CheckoutClientProps) {
               </div>
               <div className="flex justify-between text-sm text-brand-primary/80 font-sans">
                 <span>Ongkos Kirim</span>
-                <span className="text-brand-primary/60 italic">
+                <span className="text-brand-primary/80 italic">
                   Menunggu penentuan admin
                 </span>
               </div>
@@ -397,7 +401,7 @@ export default function CheckoutClient({ isLoggedIn }: CheckoutClientProps) {
                 <span>Total Pembayaran</span>
                 <span className="text-brand-accent-bold">Rp {cartTotal.toLocaleString('id-ID')}</span>
               </div>
-              <div className="text-[10px] text-brand-primary/45 font-sans leading-relaxed text-right mt-1">
+              <div className="text-[10px] text-brand-primary/70 font-sans leading-relaxed text-right mt-1">
                 *Belum termasuk biaya pengiriman (jika dikirim). Biaya ongkir akan diinput oleh admin setelah meninjau pesanan Anda.
               </div>
             </div>

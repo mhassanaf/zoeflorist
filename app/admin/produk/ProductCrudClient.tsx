@@ -224,7 +224,7 @@ export default function ProductCrudClient({ initialProducts }: ProductCrudClient
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-brand-neutral-1/20 pb-6 mb-6 gap-4">
         <div>
           <h1 className="font-serif text-3xl font-bold text-brand-primary">Manajemen Produk</h1>
-          <p className="text-sm text-brand-primary/60 mt-1 font-sans">Kelola persediaan bouquet bunga segar</p>
+          <p className="text-sm text-brand-primary/85 mt-1 font-sans">Kelola persediaan bouquet bunga segar</p>
         </div>
 
         {/* Admin Navigation */}
@@ -261,7 +261,7 @@ export default function ProductCrudClient({ initialProducts }: ProductCrudClient
           {products.length > 0 ? (
             <table className="w-full min-w-[800px] text-left border-collapse font-sans">
               <thead>
-                <tr className="bg-brand-surface text-[10px] uppercase tracking-wider font-semibold text-brand-primary/70 border-b border-brand-neutral-1/10">
+                <tr className="bg-brand-surface text-[10px] uppercase tracking-wider font-semibold text-brand-primary/85 border-b border-brand-neutral-1/10">
                   <th className="py-4 px-6 w-24">Buket</th>
                   <th className="py-4 px-6">Nama Bouquet</th>
                   <th className="py-4 px-6">Spesifikasi</th>
@@ -286,7 +286,7 @@ export default function ProductCrudClient({ initialProducts }: ProductCrudClient
                     </td>
                     <td className="py-4 px-6">
                       <div className="font-semibold text-brand-primary">{p.name}</div>
-                      <div className="text-xs text-brand-primary/50 line-clamp-1 max-w-xs">{p.description}</div>
+                      <div className="text-xs text-brand-primary/80 line-clamp-1 max-w-xs">{p.description}</div>
                     </td>
                     <td className="py-4 px-6">
                       <span className="text-xs font-medium px-2 py-0.5 rounded bg-brand-surface border border-brand-neutral-1/20 mr-1.5">{p.size}</span>
@@ -311,7 +311,7 @@ export default function ProductCrudClient({ initialProducts }: ProductCrudClient
                     <td className="py-4 px-6 text-right space-x-2">
                       <button
                         onClick={() => handleOpenEdit(p)}
-                        className="text-xs text-brand-primary/70 hover:text-brand-primary font-semibold underline cursor-pointer"
+                        className="text-xs text-brand-primary/85 hover:text-brand-primary font-semibold underline cursor-pointer"
                       >
                         Edit
                       </button>
@@ -327,7 +327,7 @@ export default function ProductCrudClient({ initialProducts }: ProductCrudClient
               </tbody>
             </table>
           ) : (
-            <div className="text-center py-16 text-brand-primary/50">
+            <div className="text-center py-16 text-brand-primary/80">
               Belum ada produk bunga yang terdaftar.
             </div>
           )}
@@ -352,7 +352,7 @@ export default function ProductCrudClient({ initialProducts }: ProductCrudClient
                 </h2>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="text-brand-primary/50 hover:text-brand-primary text-xl font-bold focus:outline-none cursor-pointer"
+                  aria-label="Tutup dialog" className="text-brand-primary/80 hover:text-brand-primary text-xl font-bold focus:outline-none cursor-pointer"
                 >
                   &times;
                 </button>
@@ -436,18 +436,18 @@ export default function ProductCrudClient({ initialProducts }: ProductCrudClient
                         onChange={handleFileChange}
                         className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
                       />
-                      <svg className="w-8 h-8 text-brand-primary/45 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-8 h-8 text-brand-primary/75 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
-                      <span className="text-xs font-semibold text-brand-primary/70 text-center">
+                      <span className="text-xs font-semibold text-brand-primary/85 text-center">
                         {imageFile ? imageFile.name : 'Pilih Berkas Gambar (.png, .jpg)'}
                       </span>
-                      <span className="text-[10px] text-brand-primary/40 text-center mt-1">Maksimal 5MB</span>
+                      <span className="text-[10px] text-brand-primary/70 text-center mt-1">Maksimal 5MB</span>
                     </div>
                   </div>
 
                   <div className="flex flex-col items-center justify-center">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-brand-primary/50 mb-2 self-start sm:self-center">Pratinjau Gambar</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-brand-primary/80 mb-2 self-start sm:self-center">Pratinjau Gambar</span>
                     <div className="relative w-32 h-32 bg-brand-surface rounded-xl border border-brand-neutral-1/30 overflow-hidden shadow-inner flex items-center justify-center">
                       <Image
                         src={previewUrl}

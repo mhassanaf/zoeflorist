@@ -66,7 +66,7 @@ export default function CartClient() {
     return (
       <div className="max-w-7xl mx-auto px-4 py-32 flex flex-col items-center justify-center space-y-4 animate-fade-in">
         <div className="w-10 h-10 border-4 border-brand-accent-soft/30 border-t-brand-accent-bold rounded-full animate-spin"></div>
-        <p className="text-sm text-brand-primary/60 font-sans font-medium">
+        <p className="text-sm text-brand-primary/85 font-sans font-medium">
           Memuat keranjang belanja Anda...
         </p>
       </div>
@@ -82,7 +82,7 @@ export default function CartClient() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
         </svg>
         <h2 className="font-serif text-2xl font-bold text-brand-primary">Keranjang Belanja Kosong</h2>
-        <p className="text-sm text-brand-primary/60 mt-2 font-sans">
+        <p className="text-sm text-brand-primary/85 mt-2 font-sans">
           Silakan pilih bouquet bunga segar di katalog kami untuk dimasukkan ke keranjang.
         </p>
         <div className="mt-6">
@@ -131,6 +131,7 @@ export default function CartClient() {
                         src={item.image_url}
                         alt={item.name}
                         fill
+                        sizes="80px"
                         className="object-cover"
                       />
                     </div>
@@ -152,6 +153,7 @@ export default function CartClient() {
                       <button
                         type="button"
                         onClick={() => handleQuantityChange(index, -1)}
+                        aria-label="Kurangi jumlah"
                         className="w-8 h-8 flex items-center justify-center text-brand-primary hover:text-brand-accent-bold text-sm smooth-transition cursor-pointer"
                       >
                         &minus;
@@ -160,6 +162,7 @@ export default function CartClient() {
                       <button
                         type="button"
                         onClick={() => handleQuantityChange(index, 1)}
+                        aria-label="Tambah jumlah"
                         className="w-8 h-8 flex items-center justify-center text-brand-primary hover:text-brand-accent-bold text-sm smooth-transition cursor-pointer"
                       >
                         &#43;
@@ -168,7 +171,7 @@ export default function CartClient() {
 
                     {/* Total Price */}
                     <div className="text-right">
-                      <span className="block text-[9px] uppercase tracking-wider text-brand-primary/50 font-semibold font-sans">Total</span>
+                      <span className="block text-[9px] uppercase tracking-wider text-brand-primary/80 font-semibold font-sans">Total</span>
                       <span className="font-sans font-bold text-sm text-brand-primary">
                         Rp {(item.price * item.quantity).toLocaleString('id-ID')}
                       </span>
@@ -177,7 +180,8 @@ export default function CartClient() {
                     {/* Delete Item */}
                     <button
                       onClick={() => handleRemoveItem(index)}
-                      className="text-brand-primary/40 hover:text-brand-accent-bold p-1 smooth-transition cursor-pointer"
+                      aria-label={`Hapus ${item.name} dari keranjang`}
+                      className="text-brand-primary/70 hover:text-brand-accent-bold p-1 smooth-transition cursor-pointer"
                       title="Hapus barang"
                     >
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -193,7 +197,7 @@ export default function CartClient() {
           <div className="text-left">
             <Link
               href="/katalog"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-primary/70 hover:text-brand-accent-bold smooth-transition"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-primary/85 hover:text-brand-accent-bold smooth-transition"
             >
               &larr; Lanjut Belanja Bunga
             </Link>

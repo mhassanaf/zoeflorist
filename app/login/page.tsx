@@ -95,7 +95,7 @@ function LoginContent() {
               setShowPassword(false)
             }}
             className={`flex-1 pb-4 text-center text-sm font-semibold tracking-wide border-b-2 smooth-transition cursor-pointer ${
-              isLoginTab ? 'border-brand-accent-bold text-brand-accent-bold' : 'border-transparent text-brand-primary/80'
+              isLoginTab ? 'border-brand-accent-bold text-brand-accent-bold' : 'border-transparent text-brand-primary/85'
             }`}
           >
             Masuk
@@ -108,7 +108,7 @@ function LoginContent() {
               setShowPassword(false)
             }}
             className={`flex-1 pb-4 text-center text-sm font-semibold tracking-wide border-b-2 smooth-transition cursor-pointer ${
-              !isLoginTab ? 'border-brand-accent-bold text-brand-accent-bold' : 'border-transparent text-brand-primary/80'
+              !isLoginTab ? 'border-brand-accent-bold text-brand-accent-bold' : 'border-transparent text-brand-primary/85'
             }`}
           >
             Daftar
@@ -177,6 +177,7 @@ function LoginContent() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
                 className="absolute inset-y-0 right-0 pr-4 flex items-center text-brand-primary/75 hover:text-brand-accent-bold smooth-transition cursor-pointer"
                 title={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
               >

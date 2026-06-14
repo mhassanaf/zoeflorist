@@ -1,4 +1,3 @@
-'use client'
 
 import Link from 'next/link'
 import Image from 'next/image'
@@ -74,7 +73,7 @@ export default function OrderGuidePage() {
         <h1 className="font-serif text-4xl sm:text-5xl font-bold text-brand-primary">
           Panduan Pemesanan Bunga
         </h1>
-        <p className="text-sm sm:text-base text-brand-primary/70 max-w-2xl mx-auto font-sans leading-relaxed">
+        <p className="text-sm sm:text-base text-brand-primary/85 max-w-2xl mx-auto font-sans leading-relaxed">
           Ikuti tata cara mudah memesan bouquet bunga premium di Zoéflorist, mulai dari pemilihan produk hingga proses pembayaran terverifikasi sukses.
         </p>
       </div>
@@ -86,6 +85,7 @@ export default function OrderGuidePage() {
           alt="Panduan Pemesanan Zoéflorist Infographic"
           fill
           priority
+          sizes="(max-width: 1024px) 100vw, 1024px"
           className="object-cover"
         />
       </div>
@@ -120,7 +120,7 @@ export default function OrderGuidePage() {
 
                 {/* Additional Helper info inside specific steps */}
                 {step.no === '04' && (
-                  <div className="mt-4 p-4 rounded-xl bg-brand-surface/40 border border-brand-neutral-1/10 space-y-2 text-xs font-sans text-brand-primary/75">
+                  <div className="mt-4 p-4 rounded-xl bg-brand-surface/40 border border-brand-neutral-1/10 space-y-2 text-xs font-sans text-brand-primary/85">
                     <span className="font-bold text-brand-primary block text-[10px] uppercase tracking-wider">Metode Transfer Rekening Resmi:</span>
                     <div className="flex flex-wrap gap-x-6 gap-y-1">
                       <div><span className="font-semibold text-brand-primary">BCA:</span> 1672806768 (a/n zoeflorist)</div>

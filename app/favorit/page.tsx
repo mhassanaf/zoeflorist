@@ -40,7 +40,7 @@ export default async function FavoritPage() {
         <h1 className="font-serif text-3xl md:text-4xl font-bold text-brand-primary mt-1">
           Bunga Favorit Anda
         </h1>
-        <p className="text-sm text-brand-primary/60 mt-2 font-sans">
+        <p className="text-sm text-brand-primary/85 mt-2 font-sans">
           Rangkaian buket bunga premium yang telah Anda simpan sebelumnya.
         </p>
       </div>
@@ -62,7 +62,7 @@ export default async function FavoritPage() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
           </svg>
           <h3 className="font-serif text-xl font-bold text-brand-primary">Belum Ada Favorit</h3>
-          <p className="text-sm text-brand-primary/60 mt-2 px-6 font-sans leading-relaxed">
+          <p className="text-sm text-brand-primary/85 mt-2 px-6 font-sans leading-relaxed">
             Jelajahi katalog kami dan ketuk ikon hati pada produk bunga yang Anda sukai untuk menyimpannya di sini.
           </p>
           <div className="mt-6">

@@ -375,7 +375,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-brand-neutral-1/20 pb-6 mb-6 gap-4">
         <div>
           <h1 className="font-serif text-3xl font-bold text-brand-primary">Manajemen Pesanan</h1>
-          <p className="text-sm text-brand-primary/60 mt-1 font-sans">Proses transaksi dan kirim pesanan pelanggan</p>
+          <p className="text-sm text-brand-primary/85 mt-1 font-sans">Proses transaksi dan kirim pesanan pelanggan</p>
         </div>
 
         {/* Admin Navigation */}
@@ -406,10 +406,10 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                 {/* Header info */}
                 <div className="flex justify-between items-start">
                   <div>
-                    <span className="block text-[11px] uppercase tracking-wider text-brand-primary/50 font-bold">ID Pesanan</span>
+                    <span className="block text-[11px] uppercase tracking-wider text-brand-primary/80 font-bold">ID Pesanan</span>
                     <span className="text-sm font-mono font-semibold text-brand-primary">{order.id.slice(0, 8)}...</span>
                   </div>
-                  <span className="text-sm text-brand-primary/60">
+                  <span className="text-sm text-brand-primary/80">
                     {new Date(order.created_at).toLocaleDateString('id-ID', {
                       day: 'numeric',
                       month: 'short',
@@ -420,21 +420,21 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
 
                 {/* Customer name */}
                 <div>
-                  <span className="block text-[11px] uppercase tracking-wider text-brand-primary/50 font-bold">Pelanggan</span>
+                  <span className="block text-[11px] uppercase tracking-wider text-brand-primary/80 font-bold">Pelanggan</span>
                   <div className="text-sm font-semibold text-brand-primary">{order.profiles?.name || 'Pelanggan'}</div>
-                  <div className="text-xs text-brand-primary/50">{order.profiles?.email}</div>
+                  <div className="text-xs text-brand-primary/80">{order.profiles?.email}</div>
                 </div>
 
                 {/* Total & Status selectors */}
                 <div className="grid grid-cols-2 gap-3.5 pt-3 border-t border-brand-neutral-1/10">
                   <div>
-                    <span className="block text-[11px] uppercase tracking-wider text-brand-primary/50 font-bold mb-1">Total Tagihan</span>
+                    <span className="block text-[11px] uppercase tracking-wider text-brand-primary/80 font-bold mb-1">Total Tagihan</span>
                     <span className="font-sans font-bold text-sm text-brand-accent-bold">
                       Rp {Number(order.total_amount).toLocaleString('id-ID')}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[11px] uppercase tracking-wider text-brand-primary/50 font-bold mb-1">Status Bayar</span>
+                    <span className="block text-[11px] uppercase tracking-wider text-brand-primary/80 font-bold mb-1">Status Bayar</span>
                     <select
                       value={order.payment_status || 'Unpaid'}
                       disabled={isPending}
@@ -453,7 +453,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
 
                 <div className="grid grid-cols-2 gap-3.5 pt-2">
                   <div>
-                    <span className="block text-[11px] uppercase tracking-wider text-brand-primary/50 font-bold mb-1">Status Operasi</span>
+                    <span className="block text-[11px] uppercase tracking-wider text-brand-primary/80 font-bold mb-1">Status Operasi</span>
                     <select
                       value={order.status}
                       disabled={isPending}
@@ -475,7 +475,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                     >
                       <span>{isExpanded ? 'Tutup Detail' : 'Buka Detail'}</span>
                       <svg
-                        className={`w-3.5 h-3.5 transform transition-transform duration-300 ${isExpanded ? 'rotate-180 text-brand-accent-bold' : 'text-brand-primary/50'}`}
+                        className={`w-3.5 h-3.5 transform transition-transform duration-300 ${isExpanded ? 'rotate-180 text-brand-accent-bold' : 'text-brand-primary/80'}`}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -491,7 +491,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                   <div className="pt-4 border-t border-brand-neutral-1/10 space-y-4 animate-slide-down text-left">
                     {/* Products details */}
                     <div>
-                      <h4 className="text-xs uppercase font-bold tracking-wider text-brand-primary/50 mb-2">Detail Bouquet</h4>
+                      <h4 className="text-xs uppercase font-bold tracking-wider text-brand-primary/80 mb-2">Detail Bouquet</h4>
                       <div className="space-y-2">
                         {order.order_items?.map((item) => (
                           <div key={item.id} className="flex gap-2.5 items-center bg-brand-surface/20 p-2 rounded-xl border border-brand-neutral-1/10">
@@ -505,7 +505,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                             </div>
                             <div className="flex-grow text-xs min-w-0">
                               <div className="font-semibold text-brand-primary truncate">{item.products?.name}</div>
-                              <div className="text-brand-primary/50 text-[10px]">
+                              <div className="text-brand-primary/80 text-[10px]">
                                 Ukuran: {item.products?.size}
                               </div>
                             </div>
@@ -519,7 +519,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
 
                     {/* Address details */}
                     <div className="bg-brand-surface/40 p-3.5 rounded-xl border border-brand-neutral-1/10 text-xs text-brand-primary/80 space-y-1.5 text-left">
-                      <h4 className="text-[10px] uppercase font-bold tracking-wider text-brand-primary/50 mb-1">Info Penerima</h4>
+                      <h4 className="text-[10px] uppercase font-bold tracking-wider text-brand-primary/80 mb-1">Info Penerima</h4>
                       <div><span className="font-semibold">Nama:</span> {order.shipping_name}</div>
                       <div><span className="font-semibold">HP:</span> {order.shipping_phone}</div>
                       <div className="line-clamp-2"><span className="font-semibold">Alamat:</span> {order.shipping_address}</div>
@@ -570,7 +570,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
 
                     {/* Receipt Verification */}
                     <div className="bg-white p-3.5 rounded-xl border border-brand-neutral-1/10 space-y-3">
-                      <h4 className="text-[10px] uppercase font-bold tracking-wider text-brand-primary/50">Verifikasi & Pesan</h4>
+                      <h4 className="text-[10px] uppercase font-bold tracking-wider text-brand-primary/80">Verifikasi & Pesan</h4>
                       <div className="flex items-center gap-2">
                         {order.payment_proof_url ? (
                           <div 
@@ -586,9 +586,9 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                             />
                           </div>
                         ) : (
-                          <span className="text-xs text-brand-primary/40 italic">Belum upload bukti</span>
+                          <span className="text-xs text-brand-primary/75 italic">Belum upload bukti</span>
                         )}
-                        <div className="flex-grow text-xs text-brand-primary/60">
+                        <div className="flex-grow text-xs text-brand-primary/80">
                           {order.payment_status === 'Waiting Verification' ? 'Silakan cek dan verifikasi pembayaran struk transfer.' : 'Pembayaran: ' + order.payment_status}
                         </div>
                       </div>
@@ -627,7 +627,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                         Kirim Pesan
                       </button>
                       {order.admin_message && (
-                        <div className="bg-white p-2 rounded border border-brand-neutral-1/10 text-xs text-brand-primary/60">
+                        <div className="bg-white p-2 rounded border border-brand-neutral-1/10 text-xs text-brand-primary/80">
                           Catatan: "{order.admin_message}"
                         </div>
                       )}
@@ -638,7 +638,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
             )
           })
         ) : (
-          <div className="text-center py-10 bg-white rounded-2xl border border-brand-neutral-1/10 text-brand-primary/45 text-xs">
+          <div className="text-center py-10 bg-white rounded-2xl border border-brand-neutral-1/10 text-brand-primary/75 text-xs">
             Belum ada pesanan terdaftar.
           </div>
         )}
@@ -650,7 +650,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
           {orders.length > 0 ? (
             <table className="w-full min-w-[800px] text-left border-collapse font-sans">
               <thead>
-                <tr className="bg-brand-surface text-[10px] uppercase tracking-wider font-semibold text-brand-primary/70 border-b border-brand-neutral-1/10">
+                <tr className="bg-brand-surface text-[10px] uppercase tracking-wider font-semibold text-brand-primary/85 border-b border-brand-neutral-1/10">
                   <th className="py-4 px-6 w-10"></th>
                   <th className="py-4 px-6">ID Pesanan</th>
                   <th className="py-4 px-6">Pelanggan</th>
@@ -672,9 +672,9 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                           isExpanded ? 'bg-brand-surface/30' : ''
                         }`}
                       >
-                        <td className="py-4 px-6 text-brand-primary/40">
+                        <td className="py-4 px-6 text-brand-primary/75">
                           <svg
-                            className={`w-4 h-4 transform transition-transform duration-300 ${isExpanded ? 'rotate-180 text-brand-accent-bold' : 'text-brand-primary/40'}`}
+                            className={`w-4 h-4 transform transition-transform duration-300 ${isExpanded ? 'rotate-180 text-brand-accent-bold' : 'text-brand-primary/75'}`}
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -687,7 +687,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                         </td>
                         <td className="py-4 px-6">
                           <div className="font-semibold">{order.profiles?.name || 'Pelanggan'}</div>
-                          <div className="text-xs text-brand-primary/60">{order.profiles?.email}</div>
+                          <div className="text-xs text-brand-primary/80">{order.profiles?.email}</div>
                         </td>
                         <td className="py-4 px-6">
                           {new Date(order.created_at).toLocaleDateString('id-ID', {
@@ -756,7 +756,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                                       </div>
                                       <div className="flex-grow text-xs min-w-0">
                                         <div className="font-semibold text-brand-primary truncate">{item.products?.name}</div>
-                                        <div className="text-brand-primary/60">
+                                        <div className="text-brand-primary/80">
                                           Ukuran: {item.products?.size || '-'}
                                         </div>
                                       </div>
@@ -876,7 +876,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                                         </div>
                                       </div>
                                     ) : (
-                                      <span className="text-brand-primary/50 italic">Belum mengunggah bukti transfer</span>
+                                      <span className="text-brand-primary/80 italic">Belum mengunggah bukti transfer</span>
                                     )}
                                   </div>
                                 </div>
@@ -920,7 +920,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                                   </button>
 
                                   {order.admin_message && (
-                                    <div className="mt-2 bg-white p-2 rounded-lg border border-brand-neutral-1/10 text-[10px] text-brand-primary/70">
+                                    <div className="mt-2 bg-white p-2 rounded-lg border border-brand-neutral-1/10 text-[10px] text-brand-primary/85">
                                       <span className="font-semibold block text-brand-accent-bold">Pesan Terkirim:</span>
                                       "{order.admin_message}"
                                     </div>
@@ -937,7 +937,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
               </tbody>
             </table>
           ) : (
-            <div className="text-center py-16 text-brand-primary/50">
+            <div className="text-center py-16 text-brand-primary/80">
               Belum ada pesanan terdaftar di sistem.
             </div>
           )}
@@ -1005,12 +1005,12 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
             >
               {/* Header */}
               <div className="bg-brand-surface border-b border-brand-neutral-1/10 px-6 py-4 flex justify-between items-center">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-primary/50">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-primary/80">
                   Aksi Admin
                 </span>
                 <button
                   onClick={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
-                  className="text-brand-primary/45 hover:text-brand-accent-bold smooth-transition cursor-pointer p-1 rounded-full hover:bg-brand-surface-dim/20"
+                  className="text-brand-primary/75 hover:text-brand-accent-bold smooth-transition cursor-pointer p-1 rounded-full hover:bg-brand-surface-dim/20"
                 >
                   <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
@@ -1039,7 +1039,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
                   <h4 className="font-serif text-base font-bold text-brand-primary">
                     {modalState.title}
                   </h4>
-                  <p className="text-[11px] text-brand-primary/60 max-w-xs mx-auto font-sans leading-relaxed">
+                  <p className="text-[11px] text-brand-primary/80 max-w-xs mx-auto font-sans leading-relaxed">
                     {isApprove 
                       ? 'Tentukan perkiraan waktu pengerjaan buket bunga pesanan ini untuk diinformasikan langsung kepada pelanggan.' 
                       : 'Masukkan alasan yang jelas agar pelanggan mengerti mengapa pembayaran mereka ditolak.'}
@@ -1048,7 +1048,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
 
                 {/* Textarea */}
                 <div className="space-y-2 text-left pt-2">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-brand-primary/60">
+                  <label className="block text-[10px] font-bold uppercase tracking-wider text-brand-primary/80">
                     {isApprove ? 'Perkiraan Waktu Pengerjaan:' : 'Alasan Penolakan (Wajib):'}
                   </label>
                   <textarea
@@ -1067,7 +1067,7 @@ export default function OrderManagementClient({ initialOrders }: OrderManagement
 
                 {/* Suggestions pills */}
                 <div className="space-y-2 text-left">
-                  <span className="block text-[9px] font-bold uppercase tracking-wider text-brand-primary/50">Saran Cepat:</span>
+                  <span className="block text-[9px] font-bold uppercase tracking-wider text-brand-primary/80">Saran Cepat:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {getSuggestions().map((suggestion) => (
                       <button
