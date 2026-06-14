@@ -26,6 +26,35 @@ export async function createOrder(shipping: ShippingDetails, items: CartItem[]) 
     return { error: 'Silakan login terlebih dahulu untuk melakukan checkout.' }
   }
 
+  // Verify and auto-create profile if missing (prevents orders_user_id_fkey violation)
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles')
+    .select('id')
+    .eq('id', user.id)
+    .maybeSingle()
+
+  if (profileError) {
+    console.error('Error fetching user profile during checkout:', profileError)
+  }
+
+  if (!profile) {
+    const metadata = user.user_metadata || {}
+    const name = metadata.full_name || metadata.name || user.email?.split('@')[0] || 'User'
+    const { error: insertProfileError } = await supabase
+      .from('profiles')
+      .insert({
+        id: user.id,
+        name: name,
+        email: user.email,
+        role: 'user',
+      })
+    
+    if (insertProfileError) {
+      console.error('Failed to auto-create missing user profile:', insertProfileError)
+      return { error: `Gagal menginisialisasi profil pengguna: ${insertProfileError.message}` }
+    }
+  }
+
   if (items.length === 0) {
     return { error: 'Keranjang belanja Anda kosong.' }
   }

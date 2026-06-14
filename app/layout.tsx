@@ -34,8 +34,37 @@ export default async function RootLayout({
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (user) {
-      const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single()
-      profile = data
+      const { data, error } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle()
+      if (error || !data) {
+        // Auto-create missing profile row (e.g. for new Google OAuth logins)
+        const metadata = user.user_metadata || {}
+        const name = metadata.full_name || metadata.name || user.email?.split('@')[0] || 'User'
+        const { data: newProfile, error: insertError } = await supabase
+          .from('profiles')
+          .insert({
+            id: user.id,
+            name: name,
+            email: user.email,
+            role: 'user',
+          })
+          .select()
+          .maybeSingle()
+
+        if (!insertError && newProfile) {
+          profile = newProfile
+        } else {
+          console.error('Auto-creating profile failed in layout:', insertError)
+          // Fallback to minimal profile object so UI doesn't break
+          profile = {
+            id: user.id,
+            name: name,
+            email: user.email || '',
+            role: 'user',
+          }
+        }
+      } else {
+        profile = data
+      }
     }
   } catch (error) {
     console.error('Error loading session in layout:', error)
