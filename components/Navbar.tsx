@@ -82,7 +82,7 @@ export default function Navbar({ profile }: NavbarProps) {
               <span className="font-serif text-2xl font-bold tracking-tight text-brand-primary group-hover:text-brand-accent-bold smooth-transition">
                 Zoéflorist
               </span>
-              <span className="text-[9px] uppercase tracking-widest text-brand-neutral-3 -mt-1 font-sans">
+              <span className="text-[9px] uppercase tracking-widest text-brand-primary/85 -mt-1 font-sans">
                 Organic Elegance
               </span>
             </Link>

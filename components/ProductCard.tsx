@@ -273,13 +273,13 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
               <span className="text-[8px] xs:text-[9px] sm:text-[10px] md:text-xs font-bold text-brand-primary">
                 {Number(product.avg_rating ?? 0).toFixed(1)}
               </span>
-              <span className="text-[7px] xs:text-[8px] sm:text-[9px] md:text-[10px] text-brand-primary/50 font-sans">
+              <span className="text-[7px] xs:text-[8px] sm:text-[9px] md:text-[10px] text-brand-primary/80 font-sans">
                 ({product.review_count ?? 0})
               </span>
             </div>
           </div>
 
-          <p className="text-[8px] xs:text-[9px] sm:text-[10px] md:text-xs text-brand-primary/60 font-sans line-clamp-1 mb-1.5 sm:mb-2 leading-relaxed">
+          <p className="text-[8px] xs:text-[9px] sm:text-[10px] md:text-xs text-brand-primary/85 font-sans line-clamp-1 mb-1.5 sm:mb-2 leading-relaxed">
             {product.description}
           </p>
         </div>
@@ -290,7 +290,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
             <span className="font-serif text-[10px] xs:text-xs sm:text-sm md:text-sm lg:text-base font-bold text-brand-accent-bold whitespace-nowrap">
               Rp {product.price.toLocaleString('id-ID')}
             </span>
-            <span className={`text-[7.5px] xs:text-[8.5px] sm:text-[10px] font-semibold whitespace-nowrap ${product.stock > 0 ? 'text-green-600' : 'text-brand-accent-bold'}`}>
+            <span className={`text-[7.5px] xs:text-[8.5px] sm:text-[10px] font-semibold whitespace-nowrap ${product.stock > 0 ? 'text-emerald-800' : 'text-brand-accent-bold'}`}>
               {product.stock > 0 ? `Stok: ${product.stock}` : 'Habis'}
             </span>
           </div>
@@ -382,7 +382,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
                         <span className="text-xs font-bold text-brand-primary">
                           {Number(product.avg_rating ?? 0).toFixed(1)}
                         </span>
-                        <span className="text-[10px] text-brand-primary/50 font-sans">
+                        <span className="text-[10px] text-brand-primary/80 font-sans">
                           ({product.review_count ?? 0} ulasan)
                         </span>
                       </div>
@@ -398,7 +398,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
                       </span>
                     </div>
 
-                    <h3 className="text-[10px] uppercase tracking-wider text-brand-primary/60 font-bold mb-1">Deskripsi Bunga</h3>
+                    <h3 className="text-[10px] uppercase tracking-wider text-brand-primary/80 font-bold mb-1">Deskripsi Bunga</h3>
                     <p className="text-xs text-brand-primary/80 font-sans leading-relaxed whitespace-pre-line max-h-[120px] overflow-y-auto pr-1">
                       {product.description}
                     </p>
@@ -476,7 +476,7 @@ export default function ProductCard({ product, initialIsFavorite, isLoggedIn }: 
                     ) : (
                       <div className="space-y-3">
                         <div className="space-y-1 text-center">
-                          <span className="block text-[9px] uppercase tracking-wider text-brand-primary/60 font-bold">Jumlah di Keranjang Belanja</span>
+                          <span className="block text-[9px] uppercase tracking-wider text-brand-primary/80 font-bold">Jumlah di Keranjang Belanja</span>
                           <div className="flex items-center justify-between border border-brand-accent-soft text-brand-primary bg-brand-surface py-1 px-3 rounded-full smooth-transition max-w-[150px] mx-auto">
                             <button
                               type="button"

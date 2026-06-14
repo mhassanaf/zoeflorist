@@ -30,7 +30,7 @@ export default function Loading() {
           <h2 className="font-serif text-lg font-bold tracking-widest text-brand-primary uppercase animate-pulse">
             Zoéflorist
           </h2>
-          <span className="text-[9px] uppercase tracking-[0.25em] text-brand-primary/60 font-sans font-medium">
+          <span className="text-[9px] uppercase tracking-[0.25em] text-brand-primary/85 font-sans font-medium">
             Merangkai Keindahan...
           </span>
         </div>

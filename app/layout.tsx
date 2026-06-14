@@ -44,6 +44,11 @@ export default async function RootLayout({
 
   return (
     <html lang="id" className={`${playfair.variable} ${inter.variable} h-full antialiased`}>
+      <head>
+        <link rel="preconnect" href="https://wwghdjyzigqbhckaprso.supabase.co" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-full flex flex-col bg-brand-surface text-brand-primary">
         <ToastProvider>
           {/* Navigation Bar */}
@@ -93,7 +98,7 @@ export default async function RootLayout({
               </div>
             </div>
 
-            <div className="border-t border-brand-surface/10 mt-8 pt-6 text-center text-xs text-brand-surface/60 font-sans">
+            <div className="border-t border-brand-surface/10 mt-8 pt-6 text-center text-xs text-brand-surface/90 font-sans">
               &copy; {new Date().getFullYear()} Zoéflorist. Hak Cipta Dilindungi. Dibuat untuk UAS Pemrograman Web.
             </div>
           </div>

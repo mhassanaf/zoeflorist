@@ -75,7 +75,7 @@ export default function CatalogClient({ initialProducts, favoritesMap, isLoggedI
         <h1 className="font-serif text-3xl md:text-4xl font-bold text-brand-primary">
           Katalog Bouquet Bunga
         </h1>
-        <p className="text-sm text-brand-primary/60 mt-2 font-sans">
+        <p className="text-sm text-brand-primary/85 mt-2 font-sans">
           Temukan rangkaian bunga sempurna yang mewakili perasaan Anda.
         </p>
       </div>
