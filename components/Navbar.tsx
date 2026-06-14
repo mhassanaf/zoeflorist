@@ -177,6 +177,7 @@ export default function Navbar({ profile }: NavbarProps) {
 
             <button
               onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? 'Tutup menu' : 'Buka menu'}
               className="text-brand-primary hover:text-brand-accent-bold focus:outline-none p-2 rounded-md smooth-transition"
             >
               <svg className="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">

@@ -80,7 +80,7 @@ function LoginContent() {
           <h2 className="text-center font-serif text-3xl font-extrabold text-brand-primary">
             {isLoginTab ? 'Selamat Datang' : 'Buat Akun Baru'}
           </h2>
-          <p className="mt-2 text-center text-sm text-brand-primary/60 font-sans">
+          <p className="mt-2 text-center text-sm text-brand-primary/85 font-sans">
             {isLoginTab ? 'Masuk ke portal keindahan Zoéflorist' : 'Daftar untuk menikmati layanan floral premium'}
           </p>
         </div>
@@ -95,7 +95,7 @@ function LoginContent() {
               setShowPassword(false)
             }}
             className={`flex-1 pb-4 text-center text-sm font-semibold tracking-wide border-b-2 smooth-transition cursor-pointer ${
-              isLoginTab ? 'border-brand-accent-bold text-brand-accent-bold' : 'border-transparent text-brand-primary/50'
+              isLoginTab ? 'border-brand-accent-bold text-brand-accent-bold' : 'border-transparent text-brand-primary/80'
             }`}
           >
             Masuk
@@ -108,7 +108,7 @@ function LoginContent() {
               setShowPassword(false)
             }}
             className={`flex-1 pb-4 text-center text-sm font-semibold tracking-wide border-b-2 smooth-transition cursor-pointer ${
-              !isLoginTab ? 'border-brand-accent-bold text-brand-accent-bold' : 'border-transparent text-brand-primary/50'
+              !isLoginTab ? 'border-brand-accent-bold text-brand-accent-bold' : 'border-transparent text-brand-primary/80'
             }`}
           >
             Daftar
@@ -177,7 +177,7 @@ function LoginContent() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-4 flex items-center text-brand-primary/50 hover:text-brand-accent-bold smooth-transition cursor-pointer"
+                className="absolute inset-y-0 right-0 pr-4 flex items-center text-brand-primary/75 hover:text-brand-accent-bold smooth-transition cursor-pointer"
                 title={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
               >
                 {showPassword ? (
@@ -211,7 +211,7 @@ function LoginContent() {
             <div className="w-full border-t border-brand-neutral-1/30" />
           </div>
           <div className="relative flex justify-center text-sm">
-            <span className="px-2 bg-white text-brand-primary/45 font-sans">atau lanjut dengan</span>
+            <span className="px-2 bg-white text-brand-primary/80 font-sans">atau lanjut dengan</span>
           </div>
         </div>
 
@@ -252,7 +252,7 @@ function LoginContent() {
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <div className="flex-grow flex items-center justify-center py-20 bg-brand-surface font-sans text-brand-primary/60">
+      <div className="flex-grow flex items-center justify-center py-20 bg-brand-surface font-sans text-brand-primary/85">
         Memuat halaman masuk...
       </div>
     }>

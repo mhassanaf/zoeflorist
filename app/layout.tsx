@@ -71,7 +71,7 @@ export default async function RootLayout({
               </div>
 
               <div>
-                <h4 className="font-serif text-lg font-semibold mb-4 text-brand-accent-soft">Navigasi</h4>
+                <h3 className="font-serif text-lg font-semibold mb-4 text-brand-accent-soft">Navigasi</h3>
                 <ul className="space-y-2 text-sm text-brand-surface/80 font-sans">
                   <li><Link href="/" className="hover:text-brand-accent-soft smooth-transition">Beranda</Link></li>
                   <li><Link href="/katalog" className="hover:text-brand-accent-soft smooth-transition">Katalog Produk</Link></li>
@@ -81,7 +81,7 @@ export default async function RootLayout({
               </div>
 
               <div>
-                <h4 className="font-serif text-lg font-semibold mb-4 text-brand-accent-soft">Bantuan & Kontak</h4>
+                <h3 className="font-serif text-lg font-semibold mb-4 text-brand-accent-soft">Bantuan & Kontak</h3>
                 <ul className="space-y-2 text-sm text-brand-surface/80 font-sans">
                   <li>Email: zoeflorist@gmail.com</li>
                   <li>WhatsApp: +62 858 1711 2126</li>
@@ -90,7 +90,7 @@ export default async function RootLayout({
               </div>
 
               <div>
-                <h4 className="font-serif text-lg font-semibold mb-4 text-brand-accent-soft">Jam Operasional</h4>
+                <h3 className="font-serif text-lg font-semibold mb-4 text-brand-accent-soft">Jam Operasional</h3>
                 <p className="text-sm text-brand-surface/80 font-sans">
                   Senin - Sabtu: 08:00 - 20:00 WIB<br />
                   Minggu: 09:00 - 17:00 WIB
