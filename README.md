@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zoe Florist
 
-## Getting Started
+A florist storefront built with Next.js, TypeScript, and Supabase. The shopping flow goes from browsing bouquets to building a cart, checking out, and reviewing past orders.
 
-First, run the development server:
+## Features
+
+- Product catalog, favorites, and a shopping cart.
+- Customer sign-in, profile creation, and order history.
+- Server-side price validation when submitting an order.
+- Admin screens for managing products and orders.
+
+## Local development
+
+Use Node.js 20.9 or later and npm. Configure your own Supabase project with the matching database schema, authentication settings, and access policies. The repository contains the application code and expects an existing backend.
+
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in your own `.env.local`. For shipping estimates, configure the server-side `RAJAONGKIR_API_KEY` and `RAJAONGKIR_ORIGIN_CITY_ID`.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Source map
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Catalog](app/katalog) and [cart](app/keranjang) show the customer flow.
+- [Order actions](app/actions/orders.ts) handle order submission.
+- [Admin tools](app/admin) manage products and orders.
