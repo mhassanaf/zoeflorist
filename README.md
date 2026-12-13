@@ -1,6 +1,6 @@
 # Zoe Florist
 
-A florist storefront built with Next.js, TypeScript, and Supabase. The shopping flow goes from browsing bouquets to building a cart, checking out, and reviewing past orders.
+A florist storefront built with Next.js, TypeScript, and Supabase. The shopping flow goes from browsing bouquets to building a cart, checking out, and reviewing past orders. [Open the live storefront](https://zoeflorist.vercel.app).
 
 ## Features
 
